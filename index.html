@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT Decoder Studio — ERA | CODE X</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+    <div><p class="eyebrow">ERA | CODE X · DEVELOPER UTILITY</p><h1>JWT Decoder Studio</h1><p class="sub">Decode any JSON Web Token instantly — fully offline, nothing leaves your device.</p></div>
+  </header>
+
+  <section class="card">
+    <label for="tokenInput">Paste your JWT</label>
+    <textarea id="tokenInput" rows="5" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature"></textarea>
+    <div class="btn-row">
+      <button class="btn primary" type="button" id="decodeBtn">Decode Token</button>
+      <button class="btn" type="button" id="sampleBtn">Sample Token</button>
+      <button class="btn" type="button" id="clearBtn">Clear</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p class="warn"><strong>Security note:</strong> this tool only <em>decodes</em> the header and payload. The signature is <strong>NOT verified</strong> and no secret is asked for or used — never trust a token just because it decodes. Verify signatures on your server with the real secret or public key.</p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <div class="status-row">
+      <span id="expiryBadge" class="badge neutral">Expiry unknown</span>
+      <span id="countdown" class="countdown"></span>
+    </div>
+    <div class="parts" id="partsView" aria-label="Token parts"></div>
+
+    <div class="json-head"><h2>Header</h2><button class="btn small" type="button" data-copy="headerJson">Copy JSON</button></div>
+    <pre id="headerJson" class="json"></pre>
+
+    <div class="json-head"><h2>Payload</h2><button class="btn small" type="button" data-copy="payloadJson">Copy JSON</button></div>
+    <pre id="payloadJson" class="json"></pre>
+
+    <h2 class="mt">Claims explained</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Claim</th><th>Value</th><th>Meaning</th></tr></thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="json-head mt"><h2>Signature (not verified)</h2><button class="btn small" type="button" data-copy="signatureText">Copy</button></div>
+    <pre id="signatureText" class="json sig"></pre>
+  </section>
+
+  <footer class="brand">
+    <p>DEVELOPER : PROFESSOR | PARI</p>
+    <p>TEAM : ERA | FAMILY</p>
+    <p>OWNER : 923369562099</p>
+    <a class="join" href="https://whatsapp.com/channel/0029VbBGjOwHLHQS9vUIIl27" target="_blank" rel="noopener">★ Join WhatsApp Channel</a>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
